@@ -1,0 +1,385 @@
+:root {
+  color-scheme: light;
+
+  --deep: #315C70;
+  --ocean: #52869A;
+  --soft: #83B3C0;
+  --pale: #B5D2D5;
+  --ice: #DCE9E6;
+  --warm: #EFE6DE;
+  --dark: #263B49;
+
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   BASE
+======================================== */
+
+body {
+  margin: 0;
+  background: var(--warm);
+  color: var(--dark);
+  font: 15px/1.4 "Source Sans 3", Tahoma, sans-serif;
+}
+
+h1,
+h2,
+.brand {
+  font-family: "Libre Caslon Text", Georgia, serif;
+  font-weight: 400;
+  margin: 0;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 26px 0 10px;
+  border-bottom: 1px solid var(--pale);
+  padding-bottom: 4px;
+}
+
+/* ========================================
+   BUTTONS & INPUTS
+======================================== */
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--ocean);
+  border-radius: 4px;
+  padding: 5px 10px;
+  background: var(--warm);
+}
+
+button {
+  cursor: pointer;
+  background: var(--ice);
+  box-shadow: inset 1px 1px 0 #fff, 1px 1px 2px #263b4933;
+}
+
+button:active,
+button.on {
+  background: var(--soft);
+  box-shadow: inset 1px 1px 3px #263b4966;
+}
+
+.main-btn {
+  background: var(--deep);
+  color: var(--warm);
+}
+
+:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
+.app {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+aside {
+  background: var(--ice);
+  border-right: 1px solid var(--soft);
+  padding: 18px 10px;
+}
+
+main {
+  min-width: 0;
+  padding: 0 24px 40px;
+}
+
+/* ========================================
+   SIDEBAR & NAVIGATION
+======================================== */
+
+.brand {
+  font-size: 30px;
+  color: var(--deep);
+}
+
+aside p {
+  margin: 2px 0 16px;
+  font-size: 13px;
+}
+
+nav a {
+  display: block;
+  padding: 6px 10px;
+  color: var(--dark);
+  text-decoration: none;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+nav a:hover {
+  background: var(--pale);
+}
+
+nav a.on {
+  background: var(--deep);
+  color: var(--warm);
+}
+
+aside small {
+  display: block;
+  margin-top: 24px;
+  color: var(--deep);
+}
+
+/* ========================================
+   TOP BAR
+======================================== */
+
+.bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--pale);
+  margin-bottom: 16px;
+}
+
+.bar input[type="search"] {
+  flex: 1;
+  min-width: 170px;
+}
+
+/* ========================================
+   PAGE TITLE & PANELS
+======================================== */
+
+.title {
+  background: var(--deep);
+  color: var(--warm);
+  padding: 18px 20px;
+  border-radius: 6px 6px 0 0;
+}
+
+.title h1 {
+  font-size: 34px;
+}
+
+.panel {
+  border: 1px solid var(--soft);
+  border-radius: 0 0 6px 6px;
+  padding: 12px;
+  background: var(--ice);
+}
+
+/* ========================================
+   FILE GRID & CARDS
+======================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--warm);
+  border-color: var(--pale);
+  padding: 8px;
+  min-width: 0;
+}
+
+.card:hover {
+  border-color: var(--deep);
+}
+
+.card b,
+.card span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card span {
+  font-size: 13px;
+  color: var(--deep);
+}
+
+/* ========================================
+   THUMBNAILS & MEDIA
+======================================== */
+
+.thumb {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  background: var(--pale);
+  border-radius: 3px;
+  margin-bottom: 6px;
+  overflow: hidden;
+  font-size: 30px;
+  color: var(--deep);
+}
+
+.thumb img,
+.thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+audio,
+video.full,
+img.full {
+  width: 100%;
+  max-height: 260px;
+}
+
+/* ========================================
+   LIST VIEW
+======================================== */
+
+.list {
+  display: grid;
+  gap: 4px;
+}
+
+.list .card {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.list .thumb {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* ========================================
+   FOLDERS & TAGS
+======================================== */
+
+.folder {
+  position: relative;
+  margin-top: 12px;
+  background: var(--pale);
+  border: 1px solid var(--ocean);
+  border-radius: 0 6px 6px 6px;
+  padding: 34px 10px 10px;
+}
+
+.folder:before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -11px;
+  width: 45%;
+  height: 11px;
+  background: var(--pale);
+  border: solid var(--ocean);
+  border-width: 1px 1px 0;
+  border-radius: 6px 6px 0 0;
+}
+
+.tag {
+  display: block;
+  background: var(--warm);
+  border: 1px solid var(--soft);
+  padding: 4px 8px;
+}
+
+/* ========================================
+   STORAGE METER
+======================================== */
+
+.meter {
+  display: flex;
+  height: 16px;
+  border: 1px solid var(--deep);
+  background: var(--warm);
+}
+
+/* ========================================
+   DIALOGS & MODALS
+======================================== */
+
+dialog {
+  border: 1px solid var(--deep);
+  border-radius: 6px;
+  padding: 0;
+  background: var(--warm);
+  color: var(--dark);
+  width: min(430px, 94vw);
+  box-shadow: 4px 4px 0 #263b4944;
+}
+
+dialog header {
+  background: var(--deep);
+  color: var(--warm);
+  padding: 7px 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+dialog div.body {
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+/* ========================================
+   FLEX ROW
+======================================== */
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 700px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  aside {
+    border: 0;
+    border-bottom: 1px solid var(--soft);
+    padding: 12px;
+  }
+
+  nav {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  aside small {
+    display: none;
+  }
+
+  aside p {
+    margin-bottom: 8px;
+  }
+
+  main {
+    padding: 0 12px 30px;
+  }
+}

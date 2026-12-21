@@ -1,0 +1,80 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Florarium</title>
+  <meta name="claude:search" content="Florarium">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Source+Sans+3:wght@400;600&display=swap"rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <div class="app">
+
+    <aside>
+
+      <div class="brand">
+        Florarium
+      </div>
+
+      <p>
+        Seu jardim pessoal de mídias digitais.
+      </p>
+
+      <nav id="nav"></nav>
+
+      <small>
+        Parte do ecossistema Chroma Flower
+      </small>
+
+    </aside>
+
+    <main>
+
+      <div class="bar">
+
+        <input
+          id="q"
+          type="search"
+          placeholder="Pesquisar arquivos"
+          aria-label="Pesquisar arquivos"
+        >
+
+        <button id="up" class="main-btn">
+          Enviar arquivos
+        </button>
+
+        <button id="newf">
+          Nova pasta
+        </button>
+
+        <input
+          id="file"
+          type="file"
+          multiple
+          hidden
+        >
+
+      </div>
+
+      <div id="view"></div>
+
+    </main>
+
+  </div>
+
+  <dialog id="dlg"></dialog>
+
+    <script src="js/data.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/screens.js"></script>
+    <script src="js/dialogs.js"></script>
+    <script src="js/events.js"></script>
+
+</body>
+</html>
