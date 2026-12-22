@@ -1,84 +1,80 @@
-# Florarium
+#Florarium
 
-**Your personal digital media library.**
+*Your personal garden of digital media.*
 
-Florarium is a personal digital space designed to organize and manage images, videos, audio files, and documents in one place.
-
-Inspired by botanical archives and classic desktop software, Florarium combines a clean interface with a simple file management experience.
-
-## Overview
-
-Florarium works as a digital garden where files can be stored, organized, explored, and grouped into collections.
-
-The project is part of the **Chroma Flower** creative ecosystem.
+Florarium organizes your digital files and catalogs your books, music, games, movies and TV series, right in your browser. No account, no server, no cloud.
 
 ## Features
 
-- **File Management** — Upload and organize images, videos, audio files, and documents.
-- **Folders** — Create, rename, and delete folders to organize files.
-- **Collections** — Group files into custom collections.
-- **Favorites** — Mark important files for quick access.
-- **Search** — Find files by name.
-- **Sorting and Filtering** — Browse files by category and date.
-- **File Preview** — Preview supported media directly within the application.
-- **Local Storage** — Save file information and media locally in the browser.
-- **Storage Overview** — View storage usage organized by file category.
+**File library**
+- Upload images, videos, audio and documents
+- Preview images, videos, audio, PDF and text files
+- Folders: create, rename, delete and move files
+- Rename, download and delete files
+- Search, sort by date, name or size, grid or list view
 
-## Technology
+**Media catalog**
+- Books, CDs, Vinyl Records, Games, Movies and TV Series
+- Online search for covers and information, or add them by hand with your own cover
+- Reading progress for books
+- Ratings and written reviews
+- Journal with several start and end dates per item (watched dates for movies)
+- Search, filter and sort
 
-Florarium is built using standard web technologies:
+**Also**
+- Favorites for files and media
+- Home screen with favorites, current reading, recent movies and games, and reviews
+- Backup export and import
+- English and Brazilian Portuguese
+- Steam-inspired library layout
 
-- HTML5
-- CSS3
-- JavaScript
-- LocalStorage
-- IndexedDB
+## How to run
+1. Download the project (**Code > Download ZIP**) and extract it.
+2. Double-click `index.html`.
 
-The application runs directly in a web browser without requiring a backend server.
+Internet is needed for online search, and for covers that could not be saved locally.
 
-## Project Structure
+## API keys
+Enter them in **Settings**. Never write them in the code.
 
-```text
-Florarium/
-├── index.html
-├── style.css
-└── js/
-    ├── data.js
-    ├── components.js
-    ├── screens.js
-    ├── dialogs.js
-    └── events.js
+| Category | Service | Key |
+|---|---|---|
+| Books | [Google Books](https://developers.google.com/books), with [Open Library](https://openlibrary.org/developers/api) as fallback | Optional |
+| Movies | [TMDB](https://developer.themoviedb.org/) | Required |
+| TV Series | TMDB, or [TVmaze](https://www.tvmaze.com/api) without a key | Optional |
+| Games | [RAWG](https://rawg.io/apidocs) | Required |
+| CDs and Vinyl | [MusicBrainz](https://musicbrainz.org/doc/MusicBrainz_API) and [Cover Art Archive](https://coverartarchive.org/) | None |
+
+Keys are meant for personal local use. If you host Florarium publicly, move keyed requests to a backend proxy.
+
+## Your data
+- Files, records and folders are stored in your browser (IndexedDB). Preferences and API keys use localStorage.
+- Downloading this repository gives you an empty library.
+- Clearing browser data erases everything, so export backups and keep your original files.
+- Backups do not include API keys. Very large libraries may be too big to back up.
+- Never commit your `florarium-backup.json`.
+
+## Project structure
+```
+index.html          page and script order
+css/main.css        colors, layout, navigation
+css/components.css  buttons, cards, dialogs
+js/config.js        fields of each category
+js/api/             online search services
+js/components/      cards and item windows
+js/data/            storage
+js/screens/         one file per screen
+js/services/        file and cover rules
+js/utils/           translations and helpers
+build.py            optional single-file build
 ```
 
-## Getting Started
+## Development
+Plain HTML, CSS and JavaScript, with no dependencies. Scripts are not modules, so their order in `index.html` matters.
 
-1. Clone or download the repository.
-2. Open the project folder.
-3. Run `index.html` using a local web server.
-4. Start uploading and organizing your files.
+All interface text lives in `js/utils/translations.js`.
 
-A local server is recommended for consistent browser behavior and storage access.
-
-## Data Storage
-
-Florarium uses browser-based storage:
-
-- **LocalStorage** stores file metadata, folders, collections, and preferences.
-- **IndexedDB** stores the uploaded file data.
-
-Files remain stored locally in the browser and are not automatically synchronized between devices.
-
-Clearing browser data may result in the loss of stored files and metadata. Consider keeping separate backups of important content.
-
-## Visual Identity
-
-Florarium uses a blue-inspired palette with warm neutral backgrounds, combining a botanical atmosphere with the visual language of classic desktop applications.
-
-**Tagline:** Your personal digital garden.
-
-## Chroma Flower
-
-Florarium is part of the **Chroma Flower** creative ecosystem, a collection of projects focused on creative technology, software, music, and digital media.
+`python build.py` creates `florarium-single.html`, a one-file version, next to the project folder.
 
 ---
 
