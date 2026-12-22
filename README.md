@@ -1,4 +1,4 @@
-#Florarium
+# Florarium
 
 *Your personal garden of digital media.*
 
